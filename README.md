@@ -37,11 +37,11 @@ flowchart LR
     AGENT --> LLM
 ```
 
-| 모드 | 엔드포인트 | 규정 검색 | 앞 대화 |
-| --- | --- | --- | --- |
-| 업무 도우미 | `/agent` | 필요할 때 도구로 검색 | 서버가 저장 |
-| 규정 검색 | `/ask` | 항상 검색 | 요청의 `history`로 전달(최대 6개 메시지) |
-| 자유 대화 | `/chat` | 검색하지 않음 | 서버가 파일에 저장 |
+| 모드        | 엔드포인트 | 규정 검색             | 앞 대화                                  |
+| ----------- | ---------- | --------------------- | ---------------------------------------- |
+| 업무 도우미 | `/agent`   | 필요할 때 도구로 검색 | 서버가 저장                              |
+| 규정 검색   | `/ask`     | 항상 검색             | 요청의 `history`로 전달(최대 6개 메시지) |
+| 자유 대화   | `/chat`    | 검색하지 않음         | 서버가 파일에 저장                       |
 
 ### 에이전트 그래프
 
@@ -87,43 +87,43 @@ uv run streamlit run ui.py
 
 `.env`에 적는다. 필수는 `OPENAI_API_KEY`뿐이다.
 
-| 키 | 기본값 | 설명 |
-| --- | --- | --- |
-| `MODEL_NAME` | `gpt-6-luna` | 답변 모델 |
-| `REASONING_EFFORT` | `none` | 추론 강도 |
-| `MAX_OUTPUT_TOKENS` | `800` | 최대 출력 토큰 |
-| `HISTORY_TOKEN_BUDGET` | `3000` | `/chat`이 보내는 대화 기록의 토큰 상한 |
-| `EMBEDDING_MODEL` | `text-embedding-3-small` | 임베딩 모델 |
-| `RULES_PATH` | `data/docs/alab_rules.pdf` | 규정 문서 (txt · md · pdf · hwp · docx) |
-| `VECTORDB_DIR` | `data/vectordb` | 벡터 DB 폴더 |
-| `TOP_K` | `4` | 검색할 조항 수 |
-| `SEARCH_MODE` | `vector` | `vector` · `keyword` · `hybrid` |
-| `QUERY_REWRITE` | `none` | `none` · `rewrite` · `multi` |
-| `RERANKER` | `none` | `none` · `flashrank` · `cross-encoder` |
-| `FETCH_K` | `12` | 리랭커에 넘길 후보 수 |
-| `CHUNK_HEADER` | `none` | `chapter`면 조항 앞에 장 이름을 붙인다 |
-| `HR_DB_PATH` | `data/hr.db` | 실습용 인사 DB |
-| `AGENT_MAX_STEPS` | `6` | 에이전트 단계 상한 |
-| `MCP_ENABLED` | `false` | MCP 시간 서버 사용 |
-| `TAVILY_API_KEY` | (없음) | 있으면 웹 검색 도구를 켠다 |
-| `RAG_CHECK` | `false` | 검색한 조항을 채점하고, 부족하면 다시 검색한다 |
-| `RAG_MAX_RETRIES` | `1` | 다시 검색하는 최대 횟수 |
-| `MEMORY_KEEP_TURNS` | `3` | 요약하지 않고 두는 최근 질문 수 |
-| `CHECKPOINT_DB` | `data/checkpoints.db` | 에이전트 대화 · 승인 대기 저장 파일 |
+| 키                     | 기본값                     | 설명                                           |
+| ---------------------- | -------------------------- | ---------------------------------------------- |
+| `MODEL_NAME`           | `gpt-6-luna`               | 답변 모델                                      |
+| `REASONING_EFFORT`     | `none`                     | 추론 강도                                      |
+| `MAX_OUTPUT_TOKENS`    | `800`                      | 최대 출력 토큰                                 |
+| `HISTORY_TOKEN_BUDGET` | `3000`                     | `/chat`이 보내는 대화 기록의 토큰 상한         |
+| `EMBEDDING_MODEL`      | `text-embedding-3-small`   | 임베딩 모델                                    |
+| `RULES_PATH`           | `data/docs/alab_rules.pdf` | 규정 문서 (txt · md · pdf · hwp · docx)        |
+| `VECTORDB_DIR`         | `data/vectordb`            | 벡터 DB 폴더                                   |
+| `TOP_K`                | `4`                        | 검색할 조항 수                                 |
+| `SEARCH_MODE`          | `vector`                   | `vector` · `keyword` · `hybrid`                |
+| `QUERY_REWRITE`        | `none`                     | `none` · `rewrite` · `multi`                   |
+| `RERANKER`             | `none`                     | `none` · `flashrank` · `cross-encoder`         |
+| `FETCH_K`              | `12`                       | 리랭커에 넘길 후보 수                          |
+| `CHUNK_HEADER`         | `none`                     | `chapter`면 조항 앞에 장 이름을 붙인다         |
+| `HR_DB_PATH`           | `data/hr.db`               | 실습용 인사 DB                                 |
+| `AGENT_MAX_STEPS`      | `6`                        | 에이전트 단계 상한                             |
+| `MCP_ENABLED`          | `false`                    | MCP 시간 서버 사용                             |
+| `TAVILY_API_KEY`       | (없음)                     | 있으면 웹 검색 도구를 켠다                     |
+| `RAG_CHECK`            | `false`                    | 검색한 조항을 채점하고, 부족하면 다시 검색한다 |
+| `RAG_MAX_RETRIES`      | `1`                        | 다시 검색하는 최대 횟수                        |
+| `MEMORY_KEEP_TURNS`    | `3`                        | 요약하지 않고 두는 최근 질문 수                |
+| `CHECKPOINT_DB`        | `data/checkpoints.db`      | 에이전트 대화 · 승인 대기 저장 파일            |
 
 `cross-encoder`와 `flashrank`는 처음 사용할 때 모델을 내려받는다.
 
 ## API
 
-| 메서드 | 주소 | 설명 |
-| --- | --- | --- |
-| POST | `/agent` | `question`, `employee_id`, `thread_id`를 받는다. 답변과 도구 기록, 승인이 필요하면 `pending`을 돌려준다 |
-| POST | `/agent/resume` | 승인 대기를 `approve` · `edit` · `reject`로 이어서 실행한다. 대기가 없으면 409 |
-| POST | `/ask` | 규정을 검색해 답변, 근거 조항, 검색한 질문을 돌려준다 |
-| POST | `/chat` | 자유 대화 |
-| GET | `/chat/{session_id}/history` | 대화 기록 |
-| DELETE | `/chat/{session_id}` | 대화 초기화 |
-| GET | `/health` | 상태 확인 |
+| 메서드 | 주소                         | 설명                                                                                                    |
+| ------ | ---------------------------- | ------------------------------------------------------------------------------------------------------- |
+| POST   | `/agent`                     | `question`, `employee_id`, `thread_id`를 받는다. 답변과 도구 기록, 승인이 필요하면 `pending`을 돌려준다 |
+| POST   | `/agent/resume`              | 승인 대기를 `approve` · `edit` · `reject`로 이어서 실행한다. 대기가 없으면 409                          |
+| POST   | `/ask`                       | 규정을 검색해 답변, 근거 조항, 검색한 질문을 돌려준다                                                   |
+| POST   | `/chat`                      | 자유 대화                                                                                               |
+| GET    | `/chat/{session_id}/history` | 대화 기록                                                                                               |
+| DELETE | `/chat/{session_id}`         | 대화 초기화                                                                                             |
+| GET    | `/health`                    | 상태 확인                                                                                               |
 
 ```bash
 curl -X POST http://127.0.0.1:8000/ask \
@@ -149,13 +149,13 @@ HTTP 모드는 **인증 없이 `0.0.0.0`(모든 네트워크 인터페이스)에
 
 정답 조항이 있는 35문항, 상위 4개 조항 기준이다.
 
-| 검색 설정 | Hit@4 | MRR | Recall@4 | 문항당 |
-| --- | --- | --- | --- | --- |
-| 벡터 | 89% | 0.81 | 87% | 0.28초 |
-| 하이브리드 | 97% | 0.90 | 94% | 0.28초 |
-| 하이브리드 + 질문 다시 쓰기 | 100% | 0.91 | 98% | 1.72초 |
-| 하이브리드 + cross-encoder | 100% | 0.96 | 97% | 2.01초 |
-| 하이브리드 + 다시 쓰기 + cross-encoder | 100% | 0.97 | 97% | 2.93초 |
+| 검색 설정                              | Hit@4 | MRR  | Recall@4 | 문항당 |
+| -------------------------------------- | ----- | ---- | -------- | ------ |
+| 벡터                                   | 89%   | 0.81 | 87%      | 0.28초 |
+| 하이브리드                             | 97%   | 0.90 | 94%      | 0.28초 |
+| 하이브리드 + 질문 다시 쓰기            | 100%  | 0.91 | 98%      | 1.72초 |
+| 하이브리드 + cross-encoder             | 100%  | 0.96 | 97%      | 2.01초 |
+| 하이브리드 + 다시 쓰기 + cross-encoder | 100%  | 0.97 | 97%      | 2.93초 |
 
 별도 실험(32문항)에서 `flashrank` 리랭커는 Hit@4가 28%로 떨어졌다. 전체 기록은 [`evals/history.csv`](evals/history.csv)에 있다.
 
@@ -163,11 +163,11 @@ HTTP 모드는 **인증 없이 `0.0.0.0`(모든 네트워크 인터페이스)에
 
 `gpt-6-luna`, 3회 평균이다.
 
-| 단계 | 문항 수 | 전체 통과(평균/최저) | 출처 정확도 |
-| --- | --- | --- | --- |
-| 검색 없음 | 42 | 36% / 36% | 0% |
-| 조항 검색(RAG) | 42 | 92% / 90% | 89% |
-| 검색 개선 | 45 | 92% / 91% | 100% |
+| 단계           | 문항 수 | 전체 통과(평균/최저) | 출처 정확도 |
+| -------------- | ------- | -------------------- | ----------- |
+| 검색 없음      | 42      | 36% / 36%            | 0%          |
+| 조항 검색(RAG) | 42      | 92% / 90%            | 89%         |
+| 검색 개선      | 45      | 92% / 91%            | 100%        |
 
 검색 개선 단계는 앞 대화에 기대는 문항을 더한 평가셋이라 위 두 줄과 직접 비교하기는 어렵다.
 
@@ -175,10 +175,10 @@ HTTP 모드는 **인증 없이 `0.0.0.0`(모든 네트워크 인터페이스)에
 
 17문항 × 3회다.
 
-| 설정 | 도구 선택 | 승인 | 규칙 | 모두 통과 | 문항당 |
-| --- | --- | --- | --- | --- | --- |
-| 기본 (`RAG_CHECK=false`) | 94% | 100% | 100% | 94% | 3.9초 |
-| `RAG_CHECK=true` | 94% | 100% | 96% | 90% | 5.4초 |
+| 설정                     | 도구 선택 | 승인 | 규칙 | 모두 통과 | 문항당 |
+| ------------------------ | --------- | ---- | ---- | --------- | ------ |
+| 기본 (`RAG_CHECK=false`) | 94%       | 100% | 100% | 94%       | 3.9초  |
+| `RAG_CHECK=true`         | 94%       | 100% | 96%  | 90%       | 5.4초  |
 
 ### 평가 실행
 
@@ -222,7 +222,7 @@ ui.py                # Streamlit 화면
 
 ## 알려진 한계
 
-이 프로젝트는 학습용이며 실제 업무에 그대로 쓸 수 없다.
+이 프로젝트는 학습용이며 실제 업무에 그대로 쓸 수 있다.
 
 - **인증이 없다.** `employee_id`를 요청으로 받아 누구나 다른 직원의 기록을 조회하고 신청할 수 있다
 - 대화 요약은 만들어지지만 현재 모델 호출에는 전달되지 않아, 오래된 대화는 기억하지 못한다
